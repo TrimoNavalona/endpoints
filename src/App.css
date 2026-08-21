@@ -1,0 +1,356 @@
+:root {
+  --paper: #edefe5;
+  --paper-raised: #f6f7f0;
+  --ink: #1e2a3a;
+  --ink-soft: #4b5a6b;
+  --accent: #8c3a2b;
+  --accent-soft: #b5604a;
+  --gold: #a5822b;
+  --line: #c7cbb9;
+  --danger: #a23b3b;
+
+  --font-display: 'Newsreader', Georgia, serif;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+body {
+  background-image: linear-gradient(
+    180deg,
+    rgba(30, 42, 58, 0.035),
+    rgba(30, 42, 58, 0) 220px
+  );
+}
+
+.page {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+
+/* ---------- Masthead ---------- */
+
+.masthead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 24px;
+  margin-bottom: 40px;
+}
+
+.masthead__eyebrow {
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.masthead__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(32px, 6vw, 44px);
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.masthead__title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.masthead__meta {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.stamp {
+  flex-shrink: 0;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-8deg);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  position: relative;
+}
+
+.stamp::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  opacity: 0.6;
+}
+
+/* ---------- Cards ---------- */
+
+.card {
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  padding: 28px;
+  margin-bottom: 28px;
+}
+
+.card__title {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 20px;
+  color: var(--ink-soft);
+}
+
+/* ---------- Enroll form ---------- */
+
+.enroll-form {
+  display: flex;
+  gap: 16px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.enroll-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 220px;
+}
+
+.enroll-form__field span {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.enroll-form__field input {
+  font-family: var(--font-body);
+  font-size: 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.enroll-form__field input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.stamp-button {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--accent);
+  color: var(--paper-raised);
+  border: none;
+  padding: 12px 22px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.stamp-button:hover:not(:disabled) {
+  background: var(--accent-soft);
+}
+
+.stamp-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.stamp-button:disabled {
+  background: var(--line);
+  color: var(--ink-soft);
+  cursor: not-allowed;
+}
+
+.stamp-button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* ---------- Ledger table ---------- */
+
+.ledger__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ledger__table thead th {
+  text-align: left;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  padding: 0 12px 10px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.ledger__table tbody td {
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  vertical-align: middle;
+}
+
+.ledger__table tbody tr:hover {
+  background: rgba(140, 58, 43, 0.05);
+}
+
+.ledger__col-num {
+  font-family: var(--font-mono);
+  color: var(--gold);
+  width: 60px;
+}
+
+.ledger__col-actions {
+  width: 200px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.inline-input {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 15px;
+  padding: 6px 8px;
+  border: 1px solid var(--accent);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.inline-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* ---------- Text actions (margin annotation style) ---------- */
+
+.text-action {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.text-action:hover:not(:disabled) {
+  color: var(--ink);
+}
+
+.text-action:disabled {
+  color: var(--line);
+  cursor: not-allowed;
+}
+
+.text-action--danger {
+  color: var(--danger);
+}
+
+.text-action--danger:hover:not(:disabled) {
+  color: #7c2626;
+}
+
+.text-action:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sep {
+  color: var(--line);
+  margin: 0 8px;
+  font-size: 13px;
+}
+
+/* ---------- Notices ---------- */
+
+.notice {
+  font-size: 14px;
+  color: var(--ink-soft);
+  padding: 8px 0;
+}
+
+.notice--error {
+  color: var(--danger);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 560px) {
+  .page {
+    padding: 32px 16px 64px;
+  }
+
+  .masthead {
+    flex-direction: column;
+  }
+
+  .stamp {
+    align-self: flex-end;
+  }
+
+  .ledger__col-actions {
+    width: auto;
+  }
+
+  .ledger__table thead {
+    display: none;
+  }
+
+  .ledger__table tbody tr {
+    display: flex;
+    flex-direction: column;
+    padding: 10px 0;
+  }
+
+  .ledger__table tbody td {
+    border: none;
+    padding: 2px 0;
+  }
+
+  .ledger__col-actions {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

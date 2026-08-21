@@ -1,5 +1,5 @@
-const express = require('express');
-const etudiantRoutes = require('./routes/etudiantRoutes');
+import express from 'express';
+import etudiantRoutes from './routes/etudiantRoutes.js';
 const app = express();
 app.use(express.json());
 // Association de la route principale /etudiants

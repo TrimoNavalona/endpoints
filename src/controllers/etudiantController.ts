@@ -1,5 +1,5 @@
 import type { Request, Response } from 'express';
-import * as EtudiantModel from '../models/etudiantModel';
+import * as EtudiantModel from '../../models/etudiantModel';
 
 type EtudiantBody = {
     nom?: string;
